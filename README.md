@@ -28,9 +28,13 @@
         
      let objPekoSDK = PekoSDKManager.sharedInstance
      objPekoSDK.appearance = objPekoAppearance
+     
+  // SET ENVIRONMENT   
+ objPekoSDK.environment = .Development
         
-     let token = "" // ACESS token
-     let rootViewController = // ROOT viewController
+   
+  let token = "" // ACESS token
+  let rootViewController = // ROOT viewController
  
      objPekoSDK.userLogin(token: token, viewController: rootViewController)
 

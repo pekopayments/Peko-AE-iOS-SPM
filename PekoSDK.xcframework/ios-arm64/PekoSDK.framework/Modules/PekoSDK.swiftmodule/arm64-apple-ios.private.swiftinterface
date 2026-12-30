@@ -1,15 +1,12 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.2.1 effective-5.10 (swiftlang-6.2.1.4.8 clang-1700.4.4.1)
-// swift-module-flags: -target arm64-apple-ios15.6 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name PekoSDK
-// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.1
+// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios17.6 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name PekoSDK
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
 import AVFoundation
-import Combine
 import DeveloperToolsSupport
 import DeviceCheck
 import Foundation
 import ImageIO
-import PDFKit
-import PassKit
 import ReplayKit
 import SafariServices
 import Security
@@ -19,670 +16,212 @@ import UIKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
-public enum PaymentMedium : Swift.Int, Swift.RawRepresentable {
-  case ApplePay
-  case Card
-  case ThreeDSTwo
-  case SavedCard
-  public var rawVal: PekoSDK.RawValue {
-    get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawVal: PekoSDK.RawValue)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
+public struct CustomBool : Swift::Codable, Swift::Sendable {
+  public var value: Swift::Bool
+  public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
-public struct Amount : Swift.Codable {
-  public let currencyCode: Swift.String?
-  public let value: Swift.Double?
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(currencyCode: Swift.String?, value: Swift.Double?)
-  #endif
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
+public struct CustomInt : Swift::Codable, Swift::Sendable {
+  public var value: Swift::Int
+  public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
-@objc public class AuthResponse : ObjectiveC.NSObject, Swift.Codable {
-  required public init(from decoder: any Swift.Decoder) throws
-  @objc deinit
-  public func encode(to encoder: any Swift.Encoder) throws
+public struct CustomDouble : Swift::Codable, Swift::Sendable {
+  public var value: Swift::Double
+  public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
-public struct BillingAddress : Swift.Codable {
-  public let firstName: Swift.String?
-  public let lastName: Swift.String?
-  public let address1: Swift.String?
-  public let city: Swift.String?
-  public let countryCode: Swift.String?
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
+public struct CustomString : Swift::Codable, Swift::Sendable {
+  public var value: Swift::String
+  public init(from decoder: any Swift::Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
 }
-public enum CardProvider : Swift.String, Swift.CaseIterable, Swift.Codable {
-  case masterCard
-  case dinersClubInternational
-  case jcb
-  case americanExpress
-  case discover
-  case jaywan
-  case mada
-  case visa
-  case unknown
-  public var pkNetworkType: PassKit.PKPaymentNetwork {
-    get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.String)
-  #endif
-  public typealias AllCases = [PekoSDK.CardProvider]
-  public typealias RawValue = Swift.String
-  nonisolated public static var allCases: [PekoSDK.CardProvider] {
-    get
-  }
-  public var rawValue: Swift.String {
-    get
-  }
-}
-public struct EmbeddedData {
-  public let order: [PekoSDK.OrderResponse]?
-  public let payment: [PekoSDK.PaymentResponse]?
-}
-extension PekoSDK.EmbeddedData : Swift.Codable {
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct FormattedOrderSummary {
-  public let total: Swift.String?
-}
-extension PekoSDK.FormattedOrderSummary : Swift.Codable {
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct MatchedCandidate : Swift.Codable {
-  public var cardToken: Swift.String?
-  public var eligibilityStatus: Swift.String?
-  public init()
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct OrderLinks {
-  public let paymentLink: Swift.String?
-  public let paymentAuthorizationLink: Swift.String?
-  public var orderLink: Swift.String?
-  public let payPageLink: Swift.String?
-}
-extension PekoSDK.OrderLinks : Swift.Codable {
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class OrderResponse : ObjectiveC.NSObject, Swift.Codable {
-  public var _id: Swift.String?
-  public var type: Swift.String?
-  public var action: Swift.String?
-  public var amount: PekoSDK.Amount?
-  public var formattedAmount: Swift.String?
-  public var language: Swift.String?
-  public var merchantAttributes: [Swift.String : Swift.String]?
-  public var emailAddress: Swift.String?
-  public var reference: Swift.String?
-  public var outletId: Swift.String?
-  public var createDateTime: Swift.String?
-  public var referrer: Swift.String?
-  public var orderSummary: PekoSDK.OrderSummary?
-  public var formattedOrderSummary: PekoSDK.FormattedOrderSummary?
-  public var billingAddress: PekoSDK.BillingAddress?
-  public var paymentMethods: PekoSDK.PaymentMethods?
-  public var orderLinks: PekoSDK.OrderLinks?
-  public var embeddedData: PekoSDK.EmbeddedData?
-  public var savedCard: PekoSDK.SavedCard?
-  public var visSavedCardMatchedCandidates: PekoSDK.VisSavedCardMatchedCandidates?
-  public var isSaudiPaymentEnabled: Swift.Bool?
-  public enum OrderCodingKeys : Swift.String, Swift.CodingKey {
-    case _id
-    case type
-    case action
-    case amount
-    case formattedAmount
-    case language
-    case merchantAttributes
-    case emailAddress
-    case reference
-    case savedCard
-    case outletId
-    case createDateTime
-    case referrer
-    case orderSummary
-    case formattedOrderSummary
-    case billingAddress
-    case paymentMethods
-    case orderLinks
-    case embeddedData
-    case visSavedCardMatchedCandidates
-    case isSaudiPaymentEnabled
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.String)
-    #endif
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(stringValue: Swift.String)
-    #endif
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(intValue: Swift.Int)
-    #endif
-    public typealias RawValue = Swift.String
-    #if compiler(>=5.3) && $NonescapableTypes
-    public var intValue: Swift.Int? {
-      get
-    }
-    #endif
-    public var rawValue: Swift.String {
-      get
-    }
-    public var stringValue: Swift.String {
-      get
-    }
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public func getAuthCode() -> Swift.String?
-  #endif
-  public static func decodeFrom(data: Foundation.Data) throws -> PekoSDK.OrderResponse
-  required public init(from decoder: any Swift.Decoder) throws
-  @objc deinit
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct OrderSummary {
-  public let total: PekoSDK.Amount?
-}
-extension PekoSDK.OrderSummary : Swift.Codable {
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct PaymentLinks {
-  public let paymentLink: Swift.String?
-  public let cardPaymentLink: Swift.String?
-  public let savedCardPaymentLink: Swift.String?
-  public let threeDSTermURL: Swift.String?
-  public let threeDSTwoAuthenticationURL: Swift.String?
-  public let threeDSTwoChallengeResponseURL: Swift.String?
-  public let applePayLink: Swift.String?
-  public let partialAuthAccept: Swift.String?
-  public let partialAuthDecline: Swift.String?
-  public let aaniPaymentLink: Swift.String?
-}
-extension PekoSDK.PaymentLinks : Swift.Codable {
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-@objc public class PaymentMethod : ObjectiveC.NSObject, Swift.Codable {
-  required public init(from decoder: any Swift.Decoder) throws
-  @objc deinit
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-@objc public class PaymentMethods : ObjectiveC.NSObject, Swift.Codable {
-  public var card: [PekoSDK.CardProvider]?
-  public var wallet: [PekoSDK.WalletProvider]?
-  public enum PaymentMethodsCodingKeys : Swift.String, Swift.CodingKey {
-    case card
-    case wallet
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(rawValue: Swift.String)
-    #endif
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(stringValue: Swift.String)
-    #endif
-    #if compiler(>=5.3) && $NonescapableTypes
-    public init?(intValue: Swift.Int)
-    #endif
-    public typealias RawValue = Swift.String
-    #if compiler(>=5.3) && $NonescapableTypes
-    public var intValue: Swift.Int? {
-      get
-    }
-    #endif
-    public var rawValue: Swift.String {
-      get
-    }
-    public var stringValue: Swift.String {
-      get
-    }
-  }
-  required public init(from decoder: any Swift.Decoder) throws
-  @objc deinit
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-@objc public class PaymentResponse : ObjectiveC.NSObject, Swift.Codable {
-  final public let _id: Swift.String?
-  final public let state: Swift.String
-  final public let reference: Swift.String
-  final public let amount: PekoSDK.Amount?
-  final public let embeddedData: PekoSDK.EmbeddedData?
-  final public let paymentLinks: PekoSDK.PaymentLinks?
-  final public let threeDSConfig: PekoSDK.ThreeDSConfig?
-  final public let threeDSTwoConfig: PekoSDK.ThreeDSTwoConfig?
-  final public let authenticationCode: Swift.String?
-  final public let orderReference: Swift.String?
-  final public let outletId: Swift.String?
-  final public let savedCard: PekoSDK.SavedCard?
-  final public let authResponse: PekoSDK.AuthResponse?
-  final public let paymentMethod: PekoSDK.PaymentMethod?
-  #if compiler(>=5.3) && $NonescapableTypes
-  public var threeDSMethodNotificationURL: Swift.String? {
-    get
-  }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  public var threeDSMethodData: Swift.String? {
-    get
-  }
-  #endif
-  public static func decodeFrom(data: Foundation.Data) throws -> PekoSDK.PaymentResponse
-  required public init(from decoder: any Swift.Decoder) throws
-  @objc deinit
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct SavedCard : Swift.Codable {
-  public var maskedPan: Swift.String?
-  public var expiry: Swift.String?
-  public var cardholderName: Swift.String?
-  public var scheme: Swift.String?
-  public var cardToken: Swift.String?
-  public var recaptureCsc: Swift.Bool
-  public init()
-  public init(maskedPan: Swift.String, expiry: Swift.String, cardholderName: Swift.String, scheme: Swift.String, cardToken: Swift.String, recaptureCsc: Swift.Bool)
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct ThreeDSConfig : Swift.Codable {
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct ThreeDSTwoConfig : Swift.Codable {
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct VisSavedCardMatchedCandidates : Swift.Codable {
-  public var matchedCandidates: [PekoSDK.MatchedCandidate]
-  public init()
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public enum WalletProvider : Swift.String, Swift.Codable, Swift.CaseIterable {
-  case applePay
-  case samsungPay
-  case chinaUnionPay
-  case googlePay
-  case directApplePay
-  case directGooglePay
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.String)
-  #endif
-  public typealias AllCases = [PekoSDK.WalletProvider]
-  public typealias RawValue = Swift.String
-  nonisolated public static var allCases: [PekoSDK.WalletProvider] {
-    get
-  }
-  public var rawValue: Swift.String {
-    get
-  }
-}
-public enum NGeniusEnvironments : Swift.String {
-  case UAT
-  case PROD
-  case DEV
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.String)
-  #endif
-  public typealias RawValue = Swift.String
-  public var rawValue: Swift.String {
-    get
-  }
-}
-extension UIKit.UIScreen {
-  @_Concurrency.MainActor @preconcurrency public var deviceScreenWidth: CoreFoundation.CGFloat {
-    get
-  }
-}
-extension UIKit.UIView {
-  @_Concurrency.MainActor @preconcurrency public func pin(to view: UIKit.UIView)
-}
-extension Foundation.URL {
-  #if compiler(>=5.3) && $NonescapableTypes
-  public var queryParameters: [Swift.String : Swift.String]? {
-    get
-  }
-  #endif
-}
-public enum HTTPClientErrors : Swift.Error {
-  case missingUrl
-  public static func == (a: PekoSDK.HTTPClientErrors, b: PekoSDK.HTTPClientErrors) -> Swift.Bool
-  public func hash(into hasher: inout Swift.Hasher)
-  public var hashValue: Swift.Int {
-    get
-  }
-}
-public typealias HttpResponseCallback = (Foundation.Data?, Foundation.URLResponse?, (any Swift.Error)?) -> Swift.Void
-public class HTTPClient {
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(url: Swift.String)
-  #endif
-  public func withMethod(method: Swift.String) -> PekoSDK.HTTPClient
-  public func withHeaders(headers: [Swift.String : Swift.String]) -> PekoSDK.HTTPClient
-  public func withBodyData(data: Foundation.Data) -> PekoSDK.HTTPClient
-  public func withBodyData(data: Swift.String) -> PekoSDK.HTTPClient
-  public func withQueryParams(queries: [Swift.String : Swift.String]) -> PekoSDK.HTTPClient
-  public func makeRequest(with completionHandler: @escaping PekoSDK.HttpResponseCallback)
-  @objc deinit
-}
-public enum AaniPaymentStatus : Swift.Int, Swift.RawRepresentable {
-  case success
-  case failed
-  case cancelled
-  case invalidRequest
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-public enum ColorCompatibility {
-  public static var label: UIKit.UIColor {
-    get
-  }
-  public static var secondaryLabel: UIKit.UIColor {
-    get
-  }
-  public static var tertiaryLabel: UIKit.UIColor {
-    get
-  }
-  public static var quaternaryLabel: UIKit.UIColor {
-    get
-  }
-  public static var systemFill: UIKit.UIColor {
-    get
-  }
-  public static var secondarySystemFill: UIKit.UIColor {
-    get
-  }
-  public static var tertiarySystemFill: UIKit.UIColor {
-    get
-  }
-  public static var quaternarySystemFill: UIKit.UIColor {
-    get
-  }
-  public static var placeholderText: UIKit.UIColor {
-    get
-  }
-  public static var systemBackground: UIKit.UIColor {
-    get
-  }
-  public static var secondarySystemBackground: UIKit.UIColor {
-    get
-  }
-  public static var tertiarySystemBackground: UIKit.UIColor {
-    get
-  }
-  public static var systemGroupedBackground: UIKit.UIColor {
-    get
-  }
-  public static var secondarySystemGroupedBackground: UIKit.UIColor {
-    get
-  }
-  public static var tertiarySystemGroupedBackground: UIKit.UIColor {
-    get
-  }
-  public static var separator: UIKit.UIColor {
-    get
-  }
-  public static var opaqueSeparator: UIKit.UIColor {
-    get
-  }
-  public static var link: UIKit.UIColor {
-    get
-  }
-  public static var systemIndigo: UIKit.UIColor {
-    get
-  }
-  public static var systemGray2: UIKit.UIColor {
-    get
-  }
-  public static var systemGray3: UIKit.UIColor {
-    get
-  }
-  public static var systemGray4: UIKit.UIColor {
-    get
-  }
-  public static var systemGray5: UIKit.UIColor {
-    get
-  }
-  public static var systemGray6: UIKit.UIColor {
-    get
-  }
-}
-@objc @_inheritsConvenienceInitializers public class NISdkColors : ObjectiveC.NSObject {
-  public var cardPreviewColor: UIKit.UIColor
-  public var cardPreviewLabelColor: UIKit.UIColor
-  public var payPageBackgroundColor: UIKit.UIColor
-  public var payPageLabelColor: UIKit.UIColor
-  public var textFieldLabelColor: UIKit.UIColor
-  public var textFieldPlaceholderColor: UIKit.UIColor
-  public var payPageDividerColor: UIKit.UIColor
-  public var payButtonBackgroundColor: UIKit.UIColor
-  public var payButtonTitleColor: UIKit.UIColor
-  public var payButtonTitleColorHighlighted: UIKit.UIColor
-  public var payButtonActivityIndicatorColor: UIKit.UIColor
-  public var payPageTitleColor: UIKit.UIColor
-  @objc override dynamic public init()
-  @objc deinit
-}
-public protocol AaniPaymentDelegate {
-  func aaniPaymentCompleted(with status: PekoSDK.AaniPaymentStatus)
-}
-@objc public protocol ApplePayDelegate {
-  @objc optional func didSelectPaymentMethod(paymentMethod: PassKit.PKPaymentMethod) -> PassKit.PKPaymentRequestPaymentMethodUpdate
-  @objc optional func didSelectShippingMethod(shippingMethod: PassKit.PKShippingMethod) -> PassKit.PKPaymentRequestShippingMethodUpdate
-  @objc optional func didSelectShippingContact(shippingContact: PassKit.PKContact) -> PassKit.PKPaymentRequestShippingContactUpdate
-}
-public protocol CardPaymentDelegate {
-  func authorizationWillBegin()
-  func authorizationDidBegin()
-  func authorizationDidComplete(with status: PekoSDK.AuthorizationStatus)
-  func paymentDidBegin()
-  func paymentDidComplete(with status: PekoSDK.PaymentStatus)
-  func threeDSChallengeDidBegin()
-  func threeDSChallengeDidComplete(with status: PekoSDK.ThreeDSStatus)
-  func partialAuthBegin()
-}
-public typealias RawValue = Swift.String
-public enum AuthorizationStatus : Swift.Int, Swift.RawRepresentable {
-  case AuthSuccess
-  case AuthFailed
-  public var rawVal: PekoSDK.RawValue {
-    get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawVal: PekoSDK.RawValue)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-public enum PaymentStatus : Swift.Int, Swift.RawRepresentable {
-  case PaymentSuccess
-  case PaymentFailed
-  case PaymentCancelled
-  case InValidRequest
-  case PaymentPostAuthReview
-  case PartialAuthDeclined
-  case PartialAuthDeclineFailed
-  case PartiallyAuthorised
-  public var rawVal: PekoSDK.RawValue {
-    get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawVal: PekoSDK.RawValue)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-public enum ThreeDSStatus : Swift.Int, Swift.RawRepresentable {
-  case ThreeDSSuccess
-  case ThreeDSFailed
-  public var rawVal: PekoSDK.RawValue {
-    get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawVal: PekoSDK.RawValue)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
-    get
-  }
-}
-@_hasMissingDesignatedInitializers public class NISdkBundleLocator {
-  @objc deinit
-}
-@objc @_inheritsConvenienceInitializers final public class NISdk : ObjectiveC.NSObject {
-  public static let sharedInstance: PekoSDK.NISdk
-  final public var shouldShowOrderAmount: Swift.Bool
-  final public var shouldShowCancelAlert: Swift.Bool
-  final public var version: Swift.String
-  @objc override dynamic public init()
-  final public func deviceSupportsApplePay() -> Swift.Bool
-  final public func setSDKLanguage(language: Swift.String)
-  final public func setSDKColors(sdkColors: PekoSDK.NISdkColors)
-  final public func showCardPaymentViewWith(cardPaymentDelegate: any PekoSDK.CardPaymentDelegate, overParent parentViewController: UIKit.UIViewController, for order: PekoSDK.OrderResponse)
-  #if compiler(>=5.3) && $NonescapableTypes
-  final public func launchSavedCardPayment(cardPaymentDelegate: any PekoSDK.CardPaymentDelegate, overParent parentViewController: UIKit.UIViewController, for order: PekoSDK.OrderResponse, with cvv: Swift.String?)
-  #endif
-  final public func launchSavedCardPayment(cardPaymentDelegate: any PekoSDK.CardPaymentDelegate, overParent parentViewController: UIKit.UIViewController, for order: PekoSDK.OrderResponse)
-  final public func launchAaniPay(aaniPaymentDelegate: any PekoSDK.AaniPaymentDelegate, overParent parentViewController: UIKit.UIViewController, orderResponse: PekoSDK.OrderResponse, backLink: Swift.String)
-  #if compiler(>=5.3) && $NonescapableTypes
-  final public func initiateApplePayWith(applePayDelegate: (any PekoSDK.ApplePayDelegate)?, cardPaymentDelegate: any PekoSDK.CardPaymentDelegate, overParent parentViewController: UIKit.UIViewController, for order: PekoSDK.OrderResponse, with applePayRequest: PassKit.PKPaymentRequest)
-  #endif
-  final public func executeThreeDSTwo(cardPaymentDelegate: any PekoSDK.CardPaymentDelegate, overParent parentViewController: UIKit.UIViewController, for paymentResponse: PekoSDK.PaymentResponse)
-  @objc deinit
-}
-public struct CustomBool : Swift.Codable, Swift.Sendable {
-  public var value: Swift.Bool
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct CustomInt : Swift.Codable, Swift.Sendable {
-  public var value: Swift.Int
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct CustomDouble : Swift.Codable, Swift.Sendable {
-  public var value: Swift.Double
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-public struct CustomString : Swift.Codable, Swift.Sendable {
-  public var value: Swift.String
-  public init(from decoder: any Swift.Decoder) throws
-  public func encode(to encoder: any Swift.Encoder) throws
-}
-@objc @_inheritsConvenienceInitializers public class PekoAppearance : ObjectiveC.NSObject {
-  public var primaryThemeColor: UIKit.UIColor
-  public var lightPrimaryThemeColor: UIKit.UIColor
+@objc @_inheritsConvenienceInitializers public class PekoAppearance : ObjectiveC::NSObject {
+  public var primaryThemeColor: UIKit::UIColor
+  public var lightPrimaryThemeColor: UIKit::UIColor
   @objc override dynamic public init()
   @objc deinit
 }
 public enum EGFloatingTextFieldValidationType {
   case Email
   case Number
-  public static func == (a: PekoSDK.EGFloatingTextFieldValidationType, b: PekoSDK.EGFloatingTextFieldValidationType) -> Swift.Bool
-  public func hash(into hasher: inout Swift.Hasher)
-  public var hashValue: Swift.Int {
+  public static func == (a: PekoSDK::EGFloatingTextFieldValidationType, b: PekoSDK::EGFloatingTextFieldValidationType) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
     get
   }
 }
-extension Swift.Array {
-  public func chunked(into size: Swift.Int) -> [[Element]]
-  #if compiler(>=5.3) && $NonescapableTypes
-  public func toJSON() -> Swift.String?
-  #endif
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class EGFloatingTextField : UIKit::UITextField {
+  @_Concurrency::MainActor @preconcurrency public var validationType: PekoSDK::EGFloatingTextFieldValidationType!
+  @_Concurrency::MainActor @preconcurrency public var floatingLabel: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public func setPlaceHolder(placeholder: Swift::String)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func becomeFirstResponder() -> Swift::Bool
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func resignFirstResponder() -> Swift::Bool
+  @objc deinit
 }
-extension Swift.Dictionary {
-  public func toJSON() -> Swift.String
-}
-extension Swift.Double {
-  public func withCommas(decimalPoint: Swift.Int = 2) -> Swift.String
-  public func decimalPoints(point: Swift.Int = 2) -> Swift.String
-  public func formatPoints() -> Swift.String
-  public mutating func roundToPlaces(places: Swift.Int) -> Swift.Double
-}
-extension UIKit.UIImageView {
-  @_Concurrency.MainActor @preconcurrency public func loadGif(name: Swift.String)
-  @available(iOS 9.0, *)
-  @_Concurrency.MainActor @preconcurrency public func loadGif(asset: Swift.String)
-}
-extension UIKit.UIImage {
-  #if compiler(>=5.3) && $NonescapableTypes
-  public class func gif(data: Foundation.Data) -> UIKit.UIImage?
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  public class func gif(url: Swift.String) -> UIKit.UIImage?
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  public class func gif(name: Swift.String) -> UIKit.UIImage?
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @available(iOS 9.0, *)
-  public class func gif(asset: Swift.String) -> UIKit.UIImage?
-  #endif
-}
-extension UIKit.UIApplication {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor @preconcurrency public var currentKeyWindow: UIKit.UIWindow? {
-    get
+@objc @_Concurrency::MainActor @preconcurrency open class RealTimePickerView : UIKit::UIView {
+  public enum TimeFormat : Swift::String {
+    case h12
+    case h24
+    public init?(rawValue: Swift::String)
+    public typealias RawValue = Swift::String
+    public var rawValue: Swift::String {
+      get
+    }
   }
-  #endif
+  public enum HourFormat : Swift::String, Swift::CaseIterable {
+    case am
+    case pm
+    public init?(rawValue: Swift::String)
+    public typealias AllCases = [PekoSDK::RealTimePickerView.PekoSDK::HourFormat]
+    public typealias RawValue = Swift::String
+    nonisolated public static var allCases: [PekoSDK::RealTimePickerView.PekoSDK::HourFormat] {
+      get
+    }
+    public var rawValue: Swift::String {
+      get
+    }
+  }
+  public enum TimeComponent : Swift::Int, Swift::CaseIterable {
+    case hour
+    case minute
+    case format
+    public init?(rawValue: Swift::Int)
+    public typealias AllCases = [PekoSDK::RealTimePickerView.PekoSDK::TimeComponent]
+    public typealias RawValue = Swift::Int
+    nonisolated public static var allCases: [PekoSDK::RealTimePickerView.PekoSDK::TimeComponent] {
+      get
+    }
+    public var rawValue: Swift::Int {
+      get
+    }
+  }
+  @_Concurrency::MainActor @preconcurrency public var showCurrentTime: Swift::Bool {
+    get
+    set
+  }
+  @_Concurrency::MainActor @preconcurrency public var rowHeight: CoreFoundation::CGFloat
+  @_Concurrency::MainActor @preconcurrency public var timeLabelFont: UIKit::UIFont?
+  @_Concurrency::MainActor @preconcurrency public var formatLabelFont: UIKit::UIFont?
+  @_Concurrency::MainActor @preconcurrency public var colonLabelFont: UIKit::UIFont? {
+    get
+    set
+  }
+  @_Concurrency::MainActor @preconcurrency public var showUnitSeparator: Swift::Bool {
+    get
+    set
+  }
+  @_Concurrency::MainActor @preconcurrency public var onDateTimePicked: ((Foundation::Date) -> Swift::Void)?
+  @_Concurrency::MainActor @preconcurrency public var onNumberTimePicked: ((_ hour: Swift::Int, _ minute: Swift::Int) -> Swift::Void)?
+  @_Concurrency::MainActor @preconcurrency public var pickerView: UIKit::UIPickerView
+  @_Concurrency::MainActor @preconcurrency public init(format: PekoSDK::RealTimePickerView.PekoSDK::TimeFormat = .h24, tintColor: UIKit::UIColor = .black, minuteInterval: Swift::Int? = nil)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
+  @_Concurrency::MainActor @preconcurrency public func update(timeFormat: PekoSDK::RealTimePickerView.PekoSDK::TimeFormat)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func layoutSubviews()
+  @_Concurrency::MainActor @preconcurrency open func setupViews()
+  @_Concurrency::MainActor @preconcurrency open func setInitialValue()
+  @_Concurrency::MainActor @preconcurrency open func updateDateTime(_ date: Foundation::Date)
+  @objc deinit
 }
-public struct LoginRequest : Swift.Encodable {
-  public var email: Swift.String?, password: Swift.String?
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(email: Swift.String? = nil, password: Swift.String? = nil)
-  #endif
-  public func encode(to encoder: any Swift.Encoder) throws
+extension PekoSDK::RealTimePickerView : UIKit::UIPickerViewDelegate, UIKit::UIPickerViewDataSource {
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func numberOfComponents(in pickerView: UIKit::UIPickerView) -> Swift::Int
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func pickerView(_ pickerView: UIKit::UIPickerView, numberOfRowsInComponent component: Swift::Int) -> Swift::Int
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func pickerView(_ pickerView: UIKit::UIPickerView, viewForRow row: Swift::Int, forComponent component: Swift::Int, reusing view: UIKit::UIView?) -> UIKit::UIView
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func pickerView(_ pickerView: UIKit::UIPickerView, rowHeightForComponent component: Swift::Int) -> CoreFoundation::CGFloat
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func pickerView(_ pickerView: UIKit::UIPickerView, didSelectRow row: Swift::Int, inComponent component: Swift::Int)
 }
-public struct LoginDataModel : Swift.Codable, @unchecked Swift.Sendable {
-  public let id: Swift.Int?
-  public let corporateId: Swift.Int?
-  public let subCorporateId: Swift.Int?
-  public let username: Swift.String?
-  public let token: Swift.String?
-  public let refreshToken: Swift.String?
-  public let role: Swift.String?
-  public let roleName: Swift.String?
-  public let sessionId: Swift.String?
-  public let packageName: Swift.String?
-  public let acs_user_id: Swift.String?
-  public let branding: Swift.String?
-  public let midPending: Swift.Bool?
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
+extension Swift::Array {
+  public func chunked(into size: Swift::Int) -> [[Element]]
+  public func toJSON() -> Swift::String?
+}
+extension Swift::Dictionary {
+  public func toJSON() -> Swift::String
+}
+extension Swift::Double {
+  public func withCommas(decimalPoint: Swift::Int = 2) -> Swift::String
+  public func decimalPoints(point: Swift::Int = 2) -> Swift::String
+  public func formatPoints() -> Swift::String
+  public mutating func roundToPlaces(places: Swift::Int) -> Swift::Double
+}
+extension UIKit::UIImageView {
+  @_Concurrency::MainActor @preconcurrency public func loadGif(name: Swift::String)
+  @available(iOS 9.0, *)
+  @_Concurrency::MainActor @preconcurrency public func loadGif(asset: Swift::String)
+}
+extension UIKit::UIImage {
+  public class func gif(data: Foundation::Data) -> UIKit::UIImage?
+  public class func gif(url: Swift::String) -> UIKit::UIImage?
+  public class func gif(name: Swift::String) -> UIKit::UIImage?
+  @available(iOS 9.0, *)
+  public class func gif(asset: Swift::String) -> UIKit::UIImage?
+}
+public struct LoginRequest : Swift::Encodable {
+  public var email: Swift::String?, password: Swift::String?
+  public init(email: Swift::String? = nil, password: Swift::String? = nil)
+  public func encode(to encoder: any Swift::Encoder) throws
+}
+public struct LoginDataModel : Swift::Codable, @unchecked Swift::Sendable {
+  public let id: Swift::Int?
+  public let corporateId: Swift::Int?
+  public let subCorporateId: Swift::Int?
+  public let username: Swift::String?
+  public let token: Swift::String?
+  public let refreshToken: Swift::String?
+  public let role: Swift::String?
+  public let roleName: Swift::String?
+  public let sessionId: Swift::String?
+  public let packageName: Swift::String?
+  public let acs_user_id: Swift::String?
+  public let branding: Swift::String?
+  public let midPending: Swift::Bool?
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
 }
 @_hasMissingDesignatedInitializers public class ScreenProtectionManager {
   @objc deinit
 }
-public enum AnimationType : Swift.CaseIterable {
+public enum PekoPaymentService : Swift::Int {
+  case BillPayments
+  case Softwares
+  case Marketplace
+  case DocumentAttestation
+  case BusinessEmails
+  case Invoicing
+  case eSign
+  case AirTickets
+  case Payroll
+  case Insurance
+  case PekoWorks
+  case OfficeSupplies
+  case Logistics
+  case HotelBooking
+  case GiftCards
+  case BusinessDocs
+  case LicenseRenewal
+  case TraveleSIM
+  case Hub
+  case Accounting
+  case CorporateCards
+  case Connect
+  case TaxAndMore
+  case ZeroCarbon
+  case OfficeAddress
+  case WhatsAppForBusiness
+  case Works
+  case PROServices
+  case Hike
+  case MobileRechargeIndia
+  case VerificationSuite
+  case PaymentLinks
+  case Sales
+  case Procure
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public enum AnimationType : Swift::CaseIterable {
   case none
   case activityIndicator
   case ballVerticalBounce
@@ -705,13 +244,13 @@ public enum AnimationType : Swift.CaseIterable {
   case sfSymbolBounce
   case squareCircuitSnake
   case triangleDotShift
-  public static func == (a: PekoSDK.AnimationType, b: PekoSDK.AnimationType) -> Swift.Bool
-  public typealias AllCases = [PekoSDK.AnimationType]
-  nonisolated public static var allCases: [PekoSDK.AnimationType] {
+  public static func == (a: PekoSDK::AnimationType, b: PekoSDK::AnimationType) -> Swift::Bool
+  public typealias AllCases = [PekoSDK::AnimationType]
+  nonisolated public static var allCases: [PekoSDK::AnimationType] {
     get
   }
-  public func hash(into hasher: inout Swift.Hasher)
-  public var hashValue: Swift.Int {
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
     get
   }
 }
@@ -719,63 +258,61 @@ public enum LiveIcon {
   case succeed
   case failed
   case added
-  public static func == (a: PekoSDK.LiveIcon, b: PekoSDK.LiveIcon) -> Swift.Bool
-  public func hash(into hasher: inout Swift.Hasher)
-  public var hashValue: Swift.Int {
+  public static func == (a: PekoSDK::LiveIcon, b: PekoSDK::LiveIcon) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
     get
   }
 }
-public struct PackageModel : Swift.Codable {
-  public let id: Swift.Int?
-  public let status: Swift.Int?
-  public let packageName: Swift.String?
-  public let packageLogo: Swift.String?
-  public let packagePrice: Swift.String?
-  public let description: Swift.String?
-  public let serviceList: Swift.String?
-  public let packageType: Swift.String?
-  public let createdAt: Swift.String?
-  public let updatedAt: Swift.String?
-  public let packagePrices: PekoSDK.PackagePricesModel?
-  public let discount: PekoSDK.PackagePricesModel?
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
+public struct PackageModel : Swift::Codable {
+  public let id: Swift::Int?
+  public let status: Swift::Int?
+  public let packageName: Swift::String?
+  public let packageLogo: Swift::String?
+  public let packagePrice: Swift::String?
+  public let description: Swift::String?
+  public let serviceList: Swift::String?
+  public let packageType: Swift::String?
+  public let createdAt: Swift::String?
+  public let updatedAt: Swift::String?
+  public let packagePrices: PekoSDK::PackagePricesModel?
+  public let discount: PekoSDK::PackagePricesModel?
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
 }
-public struct PackagePricesModel : Swift.Codable {
-  public let monthly: PekoSDK.CustomDouble?
-  public let annually: PekoSDK.CustomDouble?
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
+public struct PackagePricesModel : Swift::Codable {
+  public let monthly: PekoSDK::CustomDouble?
+  public let annually: PekoSDK::CustomDouble?
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
 }
-public struct ResponseModel<T> : Swift.Codable where T : Swift.Decodable, T : Swift.Encodable {
-  public var status: PekoSDK.CustomBool?
-  public var success: Swift.Bool?
-  public let responseCode: Swift.String?
-  public let message: PekoSDK.CustomString?
-  public let error: PekoSDK.CustomString?
-  public let errors: PekoSDK.CustomString?
+public struct ResponseModel<T> : Swift::Codable where T : Swift::Decodable, T : Swift::Encodable {
+  public var status: PekoSDK::CustomBool?
+  public var success: Swift::Bool?
+  public let responseCode: Swift::String?
+  public let message: PekoSDK::CustomString?
+  public let error: PekoSDK::CustomString?
+  public let errors: PekoSDK::CustomString?
   public var data: T?
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
 }
-public struct CommonResponseModel : Swift.Codable, Swift.Sendable {
-  public let responseCode: Swift.String?
-  public let responseMessage: Swift.String?
-  public let success: Swift.Bool?
-  public let status: PekoSDK.CustomBool?
-  public let message: Swift.String?
-  public let error: Swift.String?
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
+public struct CommonResponseModel : Swift::Codable, Swift::Sendable {
+  public let responseCode: Swift::String?
+  public let responseMessage: Swift::String?
+  public let success: Swift::Bool?
+  public let status: PekoSDK::CustomBool?
+  public let message: Swift::String?
+  public let error: Swift::String?
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
 }
 public struct AppValidationResult {
-  public let success: Swift.Bool
-  public let error: Swift.String?
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(success: Swift.Bool, error: Swift.String?)
-  #endif
+  public let success: Swift::Bool
+  public let error: Swift::String?
+  public init(success: Swift::Bool, error: Swift::String?)
 }
-public enum ParallaxHeaderMode : Swift.Int {
+public enum ParallaxHeaderMode : Swift::Int {
   case fill
   case top
   case topFill
@@ -783,232 +320,227 @@ public enum ParallaxHeaderMode : Swift.Int {
   case centerFill
   case bottom
   case bottomFill
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@_hasMissingDesignatedInitializers open class BarPlot : PekoSDK.Plot {
-  public init(identifier: Swift.String)
+@_hasMissingDesignatedInitializers open class BarPlot : PekoSDK::Plot {
+  public init(identifier: Swift::String)
   @objc deinit
 }
-@objc public enum ScrollableGraphViewDataPointType : Swift.Int {
+@objc public enum ScrollableGraphViewDataPointType : Swift::Int {
   case circle
   case square
   case custom
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc public enum ScrollableGraphViewLineStyle : Swift.Int {
+@objc public enum ScrollableGraphViewLineStyle : Swift::Int {
   case straight
   case smooth
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc public enum ScrollableGraphViewFillType : Swift.Int {
+@objc public enum ScrollableGraphViewFillType : Swift::Int {
   case solid
   case gradient
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc public enum ScrollableGraphViewGradientType : Swift.Int {
+@objc public enum ScrollableGraphViewGradientType : Swift::Int {
   case linear
   case radial
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
 @_hasMissingDesignatedInitializers open class Plot {
-  open var identifier: Swift.String!
-  open var animationDuration: Swift.Double
-  open var adaptAnimationType_: Swift.Int {
+  open var identifier: Swift::String!
+  open var animationDuration: Swift::Double
+  open var adaptAnimationType_: Swift::Int {
     get
     set
   }
-  open var adaptAnimationType: PekoSDK.ScrollableGraphViewAnimationType
-  open var customAnimationEasingFunction: ((_ t: Swift.Double) -> Swift.Double)?
+  open var adaptAnimationType: PekoSDK::ScrollableGraphViewAnimationType
+  open var customAnimationEasingFunction: ((_ t: Swift::Double) -> Swift::Double)?
   @objc deinit
 }
-@objc public enum ScrollableGraphViewAnimationType : Swift.Int {
+@objc public enum ScrollableGraphViewAnimationType : Swift::Int {
   case easeOut
   case elastic
   case custom
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
 public protocol ScrollableGraphViewDataSource : AnyObject {
-  func value(forPlot plot: PekoSDK.Plot, atIndex pointIndex: Swift.Int) -> Swift.Double
-  func label(atIndex pointIndex: Swift.Int) -> Swift.String
-  func numberOfPoints() -> Swift.Int
+  func value(forPlot plot: PekoSDK::Plot, atIndex pointIndex: Swift::Int) -> Swift::Double
+  func label(atIndex pointIndex: Swift::Int) -> Swift::String
+  func numberOfPoints() -> Swift::Int
 }
-@objc public enum ScrollableGraphViewReferenceLinePosition : Swift.Int {
+@objc public enum ScrollableGraphViewReferenceLinePosition : Swift::Int {
   case left
   case right
   case both
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc public enum ReferenceLinePositioningType : Swift.Int {
+@objc public enum ReferenceLinePositioningType : Swift::Int {
   case relative
   case absolute
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc public enum ScrollableGraphViewReferenceLineType : Swift.Int {
+@objc public enum ScrollableGraphViewReferenceLineType : Swift::Int {
   case cover
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc public enum ScrollableGraphViewDirection : Swift.Int {
+@objc public enum ScrollableGraphViewDirection : Swift::Int {
   case leftToRight
   case rightToLeft
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor @preconcurrency public class HomeViewController : UIKit::UIViewController {
+  @_Concurrency::MainActor @preconcurrency public static func storyboardInstance() -> PekoSDK::HomeViewController?
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewWillAppear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidAppear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewWillDisappear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency public func getDashboardData()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift::String?, bundle nibBundleOrNil: Foundation::Bundle?)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
+  @objc deinit
+}
+extension PekoSDK::HomeViewController : UIKit::UICollectionViewDelegate, UIKit::UICollectionViewDataSource, UIKit::UICollectionViewDelegateFlowLayout {
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func numberOfSections(in collectionView: UIKit::UICollectionView) -> Swift::Int
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, layout collectionViewLayout: UIKit::UICollectionViewLayout, referenceSizeForHeaderInSection section: Swift::Int) -> CoreFoundation::CGSize
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, numberOfItemsInSection section: Swift::Int) -> Swift::Int
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, layout collectionViewLayout: UIKit::UICollectionViewLayout, sizeForItemAt indexPath: Foundation::IndexPath) -> CoreFoundation::CGSize
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, cellForItemAt indexPath: Foundation::IndexPath) -> UIKit::UICollectionViewCell
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, didSelectItemAt indexPath: Foundation::IndexPath)
+}
+extension PekoSDK::HomeViewController : UIKit::UITableViewDelegate, UIKit::UITableViewDataSource {
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func tableView(_ tableView: UIKit::UITableView, numberOfRowsInSection section: Swift::Int) -> Swift::Int
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func tableView(_ tableView: UIKit::UITableView, heightForRowAt indexPath: Foundation::IndexPath) -> CoreFoundation::CGFloat
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func tableView(_ tableView: UIKit::UITableView, cellForRowAt indexPath: Foundation::IndexPath) -> UIKit::UITableViewCell
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func tableView(_ tableView: UIKit::UITableView, didSelectRowAt indexPath: Foundation::IndexPath)
+}
+extension PekoSDK::HomeViewController : UIKit::UIScrollViewDelegate {
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func scrollViewDidScroll(_ scrollView: UIKit::UIScrollView)
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor @preconcurrency public class ServiceAccessViewController : UIKit::UIViewController {
+  @_Concurrency::MainActor @preconcurrency public var completionBlock: ((_ success: Swift::Bool) -> Swift::Void)?
+  @_Concurrency::MainActor @preconcurrency public static func storyboardInstance() -> PekoSDK::ServiceAccessViewController?
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewWillAppear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift::String?, bundle nibBundleOrNil: Foundation::Bundle?)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
+  @objc deinit
 }
 public struct LoginViewModel {
   public init()
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public func userLogin(username: Swift.String, password: Swift.String, response: @escaping (PekoSDK.ResponseModel<PekoSDK.LoginDataModel>?, _ error: (any Swift.Error)?) -> Swift.Void)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public func logout(response: @escaping (PekoSDK.CommonResponseModel?, _ error: (any Swift.Error)?) -> Swift.Void)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor public func autoLogin(token: Swift.String, response: @escaping (PekoSDK.ResponseModel<PekoSDK.LoginDataModel>?, _ error: (any Swift.Error)?) -> Swift.Void)
-  #endif
+  @_Concurrency::MainActor public func userLogin(username: Swift::String, password: Swift::String, response: @escaping (PekoSDK::ResponseModel<PekoSDK::LoginDataModel>?, _ error: (any Swift::Error)?) -> Swift::Void)
+  @_Concurrency::MainActor public func logout(response: @escaping (PekoSDK::CommonResponseModel?, _ error: (any Swift::Error)?) -> Swift::Void)
+  @_Concurrency::MainActor public func autoLogin(token: Swift::String, response: @escaping (PekoSDK::ResponseModel<PekoSDK::LoginDataModel>?, _ error: (any Swift::Error)?) -> Swift::Void)
 }
-public enum PekoEnvironment : Swift.Int {
+public enum PekoEnvironment : Swift::Int {
   case Development
   case Production
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc @_inheritsConvenienceInitializers public class PekoSDKManager : ObjectiveC.NSObject {
-  public static let sharedInstance: PekoSDK.PekoSDKManager
-  public var appearance: PekoSDK.PekoAppearance
-  @_Concurrency.MainActor public var environment: PekoSDK.PekoEnvironment {
+@objc @_inheritsConvenienceInitializers public class PekoSDKManager : ObjectiveC::NSObject {
+  public static let sharedInstance: PekoSDK::PekoSDKManager
+  public var appearance: PekoSDK::PekoAppearance
+  @_Concurrency::MainActor public var environment: PekoSDK::PekoEnvironment {
     get
     set
   }
   @objc override dynamic public init()
-  @_Concurrency.MainActor public func userLogin(token: Swift.String, viewController: UIKit.UIViewController)
+  @_Concurrency::MainActor public func userLogin(token: Swift::String, service: PekoSDK::PekoPaymentService, viewController: UIKit::UIViewController)
+  @_Concurrency::MainActor public func userLogin(userName: Swift::String, password: Swift::String, service: PekoSDK::PekoPaymentService, viewController: UIKit::UIViewController)
   @objc deinit
 }
-extension PekoSDK.PaymentMedium : Swift.Equatable {}
-extension PekoSDK.PaymentMedium : Swift.Hashable {}
-extension PekoSDK.CardProvider : Swift.Equatable {}
-extension PekoSDK.CardProvider : Swift.Hashable {}
-extension PekoSDK.CardProvider : Swift.RawRepresentable {}
-extension PekoSDK.OrderResponse.OrderCodingKeys : Swift.Equatable {}
-extension PekoSDK.OrderResponse.OrderCodingKeys : Swift.Hashable {}
-extension PekoSDK.OrderResponse.OrderCodingKeys : Swift.RawRepresentable {}
-extension PekoSDK.PaymentMethods.PaymentMethodsCodingKeys : Swift.Equatable {}
-extension PekoSDK.PaymentMethods.PaymentMethodsCodingKeys : Swift.Hashable {}
-extension PekoSDK.PaymentMethods.PaymentMethodsCodingKeys : Swift.RawRepresentable {}
-extension PekoSDK.WalletProvider : Swift.Equatable {}
-extension PekoSDK.WalletProvider : Swift.Hashable {}
-extension PekoSDK.WalletProvider : Swift.RawRepresentable {}
-extension PekoSDK.NGeniusEnvironments : Swift.Equatable {}
-extension PekoSDK.NGeniusEnvironments : Swift.Hashable {}
-extension PekoSDK.NGeniusEnvironments : Swift.RawRepresentable {}
-extension PekoSDK.HTTPClientErrors : Swift.Equatable {}
-extension PekoSDK.HTTPClientErrors : Swift.Hashable {}
-extension PekoSDK.AaniPaymentStatus : Swift.Equatable {}
-extension PekoSDK.AaniPaymentStatus : Swift.Hashable {}
-extension PekoSDK.AuthorizationStatus : Swift.Equatable {}
-extension PekoSDK.AuthorizationStatus : Swift.Hashable {}
-extension PekoSDK.PaymentStatus : Swift.Equatable {}
-extension PekoSDK.PaymentStatus : Swift.Hashable {}
-extension PekoSDK.ThreeDSStatus : Swift.Equatable {}
-extension PekoSDK.ThreeDSStatus : Swift.Hashable {}
-extension PekoSDK.EGFloatingTextFieldValidationType : Swift.Equatable {}
-extension PekoSDK.EGFloatingTextFieldValidationType : Swift.Hashable {}
-extension PekoSDK.AnimationType : Swift.Equatable {}
-extension PekoSDK.AnimationType : Swift.Hashable {}
-extension PekoSDK.LiveIcon : Swift.Equatable {}
-extension PekoSDK.LiveIcon : Swift.Hashable {}
-extension PekoSDK.ParallaxHeaderMode : Swift.Equatable {}
-extension PekoSDK.ParallaxHeaderMode : Swift.Hashable {}
-extension PekoSDK.ParallaxHeaderMode : Swift.RawRepresentable {}
-extension PekoSDK.ScrollableGraphViewDataPointType : Swift.Equatable {}
-extension PekoSDK.ScrollableGraphViewDataPointType : Swift.Hashable {}
-extension PekoSDK.ScrollableGraphViewDataPointType : Swift.RawRepresentable {}
-extension PekoSDK.ScrollableGraphViewLineStyle : Swift.Equatable {}
-extension PekoSDK.ScrollableGraphViewLineStyle : Swift.Hashable {}
-extension PekoSDK.ScrollableGraphViewLineStyle : Swift.RawRepresentable {}
-extension PekoSDK.ScrollableGraphViewFillType : Swift.Equatable {}
-extension PekoSDK.ScrollableGraphViewFillType : Swift.Hashable {}
-extension PekoSDK.ScrollableGraphViewFillType : Swift.RawRepresentable {}
-extension PekoSDK.ScrollableGraphViewGradientType : Swift.Equatable {}
-extension PekoSDK.ScrollableGraphViewGradientType : Swift.Hashable {}
-extension PekoSDK.ScrollableGraphViewGradientType : Swift.RawRepresentable {}
-extension PekoSDK.ScrollableGraphViewAnimationType : Swift.Equatable {}
-extension PekoSDK.ScrollableGraphViewAnimationType : Swift.Hashable {}
-extension PekoSDK.ScrollableGraphViewAnimationType : Swift.RawRepresentable {}
-extension PekoSDK.ScrollableGraphViewReferenceLinePosition : Swift.Equatable {}
-extension PekoSDK.ScrollableGraphViewReferenceLinePosition : Swift.Hashable {}
-extension PekoSDK.ScrollableGraphViewReferenceLinePosition : Swift.RawRepresentable {}
-extension PekoSDK.ReferenceLinePositioningType : Swift.Equatable {}
-extension PekoSDK.ReferenceLinePositioningType : Swift.Hashable {}
-extension PekoSDK.ReferenceLinePositioningType : Swift.RawRepresentable {}
-extension PekoSDK.ScrollableGraphViewReferenceLineType : Swift.Equatable {}
-extension PekoSDK.ScrollableGraphViewReferenceLineType : Swift.Hashable {}
-extension PekoSDK.ScrollableGraphViewReferenceLineType : Swift.RawRepresentable {}
-extension PekoSDK.ScrollableGraphViewDirection : Swift.Equatable {}
-extension PekoSDK.ScrollableGraphViewDirection : Swift.Hashable {}
-extension PekoSDK.ScrollableGraphViewDirection : Swift.RawRepresentable {}
-extension PekoSDK.PekoEnvironment : Swift.Equatable {}
-extension PekoSDK.PekoEnvironment : Swift.Hashable {}
-extension PekoSDK.PekoEnvironment : Swift.RawRepresentable {}
+extension PekoSDK::EGFloatingTextFieldValidationType : Swift::Equatable {}
+extension PekoSDK::EGFloatingTextFieldValidationType : Swift::Hashable {}
+extension PekoSDK::RealTimePickerView.PekoSDK::TimeFormat : Swift::Equatable {}
+extension PekoSDK::RealTimePickerView.PekoSDK::TimeFormat : Swift::Hashable {}
+extension PekoSDK::RealTimePickerView.PekoSDK::TimeFormat : Swift::RawRepresentable {}
+extension PekoSDK::RealTimePickerView.PekoSDK::HourFormat : Swift::Equatable {}
+extension PekoSDK::RealTimePickerView.PekoSDK::HourFormat : Swift::Hashable {}
+extension PekoSDK::RealTimePickerView.PekoSDK::HourFormat : Swift::RawRepresentable {}
+extension PekoSDK::RealTimePickerView.PekoSDK::TimeComponent : Swift::Equatable {}
+extension PekoSDK::RealTimePickerView.PekoSDK::TimeComponent : Swift::Hashable {}
+extension PekoSDK::RealTimePickerView.PekoSDK::TimeComponent : Swift::RawRepresentable {}
+extension PekoSDK::PekoPaymentService : Swift::Equatable {}
+extension PekoSDK::PekoPaymentService : Swift::Hashable {}
+extension PekoSDK::PekoPaymentService : Swift::RawRepresentable {}
+extension PekoSDK::AnimationType : Swift::Equatable {}
+extension PekoSDK::AnimationType : Swift::Hashable {}
+extension PekoSDK::LiveIcon : Swift::Equatable {}
+extension PekoSDK::LiveIcon : Swift::Hashable {}
+extension PekoSDK::ParallaxHeaderMode : Swift::Equatable {}
+extension PekoSDK::ParallaxHeaderMode : Swift::Hashable {}
+extension PekoSDK::ParallaxHeaderMode : Swift::RawRepresentable {}
+extension PekoSDK::ScrollableGraphViewDataPointType : Swift::Equatable {}
+extension PekoSDK::ScrollableGraphViewDataPointType : Swift::Hashable {}
+extension PekoSDK::ScrollableGraphViewDataPointType : Swift::RawRepresentable {}
+extension PekoSDK::ScrollableGraphViewLineStyle : Swift::Equatable {}
+extension PekoSDK::ScrollableGraphViewLineStyle : Swift::Hashable {}
+extension PekoSDK::ScrollableGraphViewLineStyle : Swift::RawRepresentable {}
+extension PekoSDK::ScrollableGraphViewFillType : Swift::Equatable {}
+extension PekoSDK::ScrollableGraphViewFillType : Swift::Hashable {}
+extension PekoSDK::ScrollableGraphViewFillType : Swift::RawRepresentable {}
+extension PekoSDK::ScrollableGraphViewGradientType : Swift::Equatable {}
+extension PekoSDK::ScrollableGraphViewGradientType : Swift::Hashable {}
+extension PekoSDK::ScrollableGraphViewGradientType : Swift::RawRepresentable {}
+extension PekoSDK::ScrollableGraphViewAnimationType : Swift::Equatable {}
+extension PekoSDK::ScrollableGraphViewAnimationType : Swift::Hashable {}
+extension PekoSDK::ScrollableGraphViewAnimationType : Swift::RawRepresentable {}
+extension PekoSDK::ScrollableGraphViewReferenceLinePosition : Swift::Equatable {}
+extension PekoSDK::ScrollableGraphViewReferenceLinePosition : Swift::Hashable {}
+extension PekoSDK::ScrollableGraphViewReferenceLinePosition : Swift::RawRepresentable {}
+extension PekoSDK::ReferenceLinePositioningType : Swift::Equatable {}
+extension PekoSDK::ReferenceLinePositioningType : Swift::Hashable {}
+extension PekoSDK::ReferenceLinePositioningType : Swift::RawRepresentable {}
+extension PekoSDK::ScrollableGraphViewReferenceLineType : Swift::Equatable {}
+extension PekoSDK::ScrollableGraphViewReferenceLineType : Swift::Hashable {}
+extension PekoSDK::ScrollableGraphViewReferenceLineType : Swift::RawRepresentable {}
+extension PekoSDK::ScrollableGraphViewDirection : Swift::Equatable {}
+extension PekoSDK::ScrollableGraphViewDirection : Swift::Hashable {}
+extension PekoSDK::ScrollableGraphViewDirection : Swift::RawRepresentable {}
+extension PekoSDK::PekoEnvironment : Swift::Equatable {}
+extension PekoSDK::PekoEnvironment : Swift::Hashable {}
+extension PekoSDK::PekoEnvironment : Swift::RawRepresentable {}
